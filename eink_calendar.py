@@ -11,7 +11,7 @@ FR = [r"C:\Windows\Fonts\msjh.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-
 def font(size, bold=False):
     for p in (FB if bold else FR):
         if os.path.exists(p):
-            for idx in ((0,) if "Windows" in p else (0, 3)):
+            for idx in ((0,) if "Windows" in p else (4, 0)):
                 try: return ImageFont.truetype(p, size, index=idx)
                 except Exception: pass
     return ImageFont.load_default()
