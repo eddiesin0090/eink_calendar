@@ -6,13 +6,14 @@ W, H = 1024, 758
 LAT, LON, CITY = 22.45, 114.17, "新界"
 OUT = "calendar.png"
 MOCK = "--mock" in sys.argv
-FB = [r"C:\Windows\Fonts\msjhbd.ttc", "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"]
-FR = [r"C:\Windows\Fonts\msjh.ttc", "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc", "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc"]
+FB = [r"C:\Windows\Fonts\msjhbd.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"]
+FR = [r"C:\Windows\Fonts\msjh.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"]
 def font(size, bold=False):
     for p in (FB if bold else FR):
         if os.path.exists(p):
-            try: return ImageFont.truetype(p, size)
-            except Exception: pass
+            for idx in ((0,) if "Windows" in p else (3, 0)):
+                try: return ImageFont.truetype(p, size, index=idx)
+                except Exception: pass
     return ImageFont.load_default()
 WD = "一二三四五六日"
 WMO = {0:"晴朗",1:"大致晴朗",2:"多雲",3:"陰天",45:"有霧",48:"有霧",51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",
